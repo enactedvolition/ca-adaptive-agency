@@ -94,3 +94,19 @@ def test_identities_controller_blind_haz_birthsoff(W):
     m = fr["alive"]; assert np.array_equal(fr["u"][m], ref["u"][m]) and not np.array_equal(cl["u"][0], ref["u"][0])
     assert A.identical(run(s, "sscale", fix=1.0), ref, keys=("E", "alive", "act", "eat"))      # sensor scale 1 == ref
     sc = run(s, "sscale", fix=0.5); assert np.allclose(sc["u"][0], 0.5 * np.asarray(s["E"])[W["tg"]]) and np.array_equal(sc["E"][0] > 0, ref["E"][0] > 0)
+
+def test_gc_identity_and_fitted_map(W):
+    """GC arm (sim13 tuse/tmap): a per-step map whose only non-zero row is the constant-1 input carrying ref's own thrust pre-activation
+    must reproduce ref bit for bit (pre-registered 2026-11-29 08:55 PST); a fitted energy-blind map (exp24 fit_maps 'gc') must run and differ."""
+    import assay_core as A, exp19_run as X19, exp24_run as X24
+    cfg, chunk_one, consts, prm, tmpl, off = X19.world()
+    run = A.build(W["step"], W["prm"], W["N"], W["tg"], T, lay=consts["lay"]); s = W["s"]
+    ref = run(s, "ref")
+    assert A.identical(run(s, "fixown"), ref)            # recording xs/z does not perturb anything
+    tm = np.zeros((T, K, 16, 2), np.float32); tm[:, :, 14, :] = ref["z"]
+    assert np.all(np.asarray(s["alive"])[W["tg"]]) and A.identical(run(s, "gc", tmap=tm, drop=0.0), ref), "gc-identity != ref"
+    tm_bad = tm.copy(); tm_bad[:, :, 14, :] += 1e-3
+    assert not A.identical(run(s, "gc", tmap=tm_bad, drop=0.0), ref)      # the check is sensitive to a tiny map error
+    fit, r2, npts, pooled = X24.fit_maps(ref["act"], ref["xs"], ref["alive"], "gc")
+    g = run(s, "gc", tmap=fit, drop=0.0)
+    assert not A.identical(g, ref) and np.isfinite(g["E"]).all()
