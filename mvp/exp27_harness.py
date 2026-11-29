@@ -61,7 +61,7 @@ def run_job(job):
                clamp0_exact=bool(np.array_equal(arms["clamp0"]["E"], ref["E"]) and np.array_equal(arms["clamp0"]["alive"], ref["alive"])),
                frozen_eq_cl=bool(np.array_equal(arms["frozen"]["E"], arms["cl"]["E"]) and np.array_equal(arms["frozen"]["alive"], arms["cl"]["alive"])),
                births=int(sum(keep[x]["births"] for x in keep)), mismatch=mm)
-    pickle.dump(res, open(path + ".tmp", "wb")); os.replace(path + ".tmp", path); return path, time.time() - t0, mm
+    tmp = f"{path}.{os.getpid()}.tmp"; pickle.dump(res, open(tmp, "wb")); os.replace(tmp, path); return path, time.time() - t0, mm
 
 def compare():
     J = jobs(); done = [j for j in J if os.path.exists(job_path(OUT, j[0], j[2], j[3], j[4]))]; bad = []
@@ -74,10 +74,11 @@ def compare():
     json.dump(r, open(os.path.join(OUT, "regression.json"), "w"), indent=1); print(json.dumps({k: v for k, v in r.items() if k != "bad"}), bad[:5])
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--procs", type=int, default=4); ap.add_argument("--only", type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--procs", type=int, default=4); ap.add_argument("--only", type=int, default=0); ap.add_argument("--reverse", action="store_true"); a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     if a.cmd == "compare": compare(); sys.exit()
     J = jobs()[: a.only] if a.only else jobs()
+    if a.reverse: J = J[::-1]   # second runner from the other end (resume skips finished jobs)
     import multiprocessing as mp
     with mp.get_context("spawn").Pool(a.procs) as pool:
         for path, sec, mm in pool.imap_unordered(run_job, J):
