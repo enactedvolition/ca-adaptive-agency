@@ -11,12 +11,15 @@ Numbering note: the 2026-11-28 morning instruction called the harness "step 1" a
   - [x] `mvp/assay_core.py` shared arms (ref, cl, open, sense-level frozen, ablate, fixown) + timing contract (module docstring)
   - [x] identity tests: e_fix absent, clamp0, frozen0, fixown (ablate0), controller clamp0/frozen0, deliberate post-step-lead failure caught
   - [x] `docs/PREREG_TEMPLATE.md`
-  - [ ] gc-identity test (GC arm not yet in the harness)
-  - [ ] Exp 27 regression through the harness == `report27.json` (needs a src=1 sham hook in the harness policy; ~65 min detached)
+  - [x] GC arm + gc-identity test, bit for bit (5ecff80)
+  - [ ] Exp 27 regression through the harness == `report27.json` (`mvp/exp27_harness.py` then `mvp/exp27_harness_report.py`; launched 2026-11-29 08:57 PST, 720 jobs, resumable; job-level and report-level match both required)
 - [ ] **Step 1: S0 signal-use metric**
   - [x] phase A pre-registration (NIGHTLY_LOG, 10ed9ea) and known-controller ladder validation: gate PASS (`mvp/s0_ladder.py`, `figures/s0_ladder/`)
-  - [ ] phase B: unselected-brain null (random-init brains, sighted, eat from brain), FPR ≤ 5% (Clopper–Pearson), MDE in G_eff units; pre-register first
-  - [ ] SHAM_STEP (random-other-agent sense in the harness), held-out ES retraining, Exp 19 implant in RNN form, sighted-brain cells
+  - [x] phase B pre-registration (8d2ddda; K = 128 / warm-up 5 deviation logged before data)
+  - [x] random-init null, τ, held-out FPR (8/180 = 0.044; CP upper 0.086), MDE = P(0.05), STEP/P(0.25) detected, monotone, SHAM_STEP ≡ 0 (`mvp/s0_null.py`, `figures/s0_null/`)
+  - [ ] ES_HO (ES retrained on forks 0–3, `mvp/es_heldout.py`) detected ≥ 80% on forks 4–8: `python s0_null.py run --systems ES_HO` then `summary` (gate item f)
+  - [ ] Exp 19 implant in RNN form (known positive inside a real brain)
+  - [ ] row-8-shuffled evolved-weight null (the selection-relevant null; uses evolved weights, so run only after the items above pass)
 - [ ] Step 2: input-ablation value V
 - [ ] Step 3: fresh lineages
 - [ ] Step 4: re-test evolved populations (TOST)
