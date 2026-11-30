@@ -6,18 +6,18 @@ Written 2026-11-28 (Phase 1). Progress is tracked in the Status checklist below.
 
 Numbering note: the 2026-11-28 morning instruction called the harness "step 1" and the signal-use test "step 2"; in this file they are **Step 0** and **Step 1**.
 
-- [ ] **Step 0: instrument integrity**
+- [x] **Step 0: instrument integrity**
   - [x] sim13 `ctl["e_fix_use"]/["e_fix"]` hook; off path == pre-change sim13 bit for bit (tests/test_assay_core.py)
   - [x] `mvp/assay_core.py` shared arms (ref, cl, open, sense-level frozen, ablate, fixown) + timing contract (module docstring)
   - [x] identity tests: e_fix absent, clamp0, frozen0, fixown (ablate0), controller clamp0/frozen0, deliberate post-step-lead failure caught
   - [x] `docs/PREREG_TEMPLATE.md`
   - [x] GC arm + gc-identity test, bit for bit (5ecff80)
-  - [ ] Exp 27 regression through the harness == `report27.json` (`mvp/exp27_harness.py` then `mvp/exp27_harness_report.py`; launched 2026-11-29 08:57 PST, 720 jobs, resumable; job-level and report-level match both required)
+  - [x] Exp 27 regression through the harness == `report27.json` (`mvp/exp27_harness.py` then `mvp/exp27_harness_report.py`; launched 2026-11-29 08:57 PST, 720 jobs, resumable; job-level and report-level match both required; 2026-11-30: 720/720 jobs bit-for-bit exact, report 26/26 rows equal, unequal = [])
 - [ ] **Step 1: S0 signal-use metric**
   - [x] phase A pre-registration (NIGHTLY_LOG, 10ed9ea) and known-controller ladder validation: gate PASS (`mvp/s0_ladder.py`, `figures/s0_ladder/`)
   - [x] phase B pre-registration (8d2ddda; K = 128 / warm-up 5 deviation logged before data)
   - [x] random-init null, τ, held-out FPR (8/180 = 0.044; CP upper 0.086), MDE = P(0.05), STEP/P(0.25) detected, monotone, SHAM_STEP ≡ 0 (`mvp/s0_null.py`, `figures/s0_null/`)
-  - [ ] ES_HO (ES retrained on forks 0–3, `mvp/es_heldout.py`) detected ≥ 80% on forks 4–8: `python s0_null.py run --systems ES_HO` then `summary` (gate item f)
+  - [x] ES_HO (ES retrained on forks 0–3, `mvp/es_heldout.py`) detected ≥ 80% on forks 4–8: `python s0_null.py run --systems ES_HO` then `summary` (gate item f; 2026-11-30: detected 100/100 additive and pure, S0_pure 0.044; phase B gate PASS)
   - [ ] Exp 19 implant in RNN form (known positive inside a real brain)
   - [ ] row-8-shuffled evolved-weight null (the selection-relevant null; uses evolved weights, so run only after the items above pass)
 - [ ] Step 2: input-ablation value V

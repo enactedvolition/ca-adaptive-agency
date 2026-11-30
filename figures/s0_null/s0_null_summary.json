@@ -137,6 +137,15 @@
    "n": 180,
    "exact_zero": true,
    "births": 0
+  },
+  "ES_HO": {
+   "S0_pure_mean": 0.04352436047047377,
+   "det_pure": 1.0,
+   "det_add": 1.0,
+   "geff0": 0.19265785154335,
+   "n": 100,
+   "exact_zero": false,
+   "births": 0
   }
  },
  "MDE_additive": "P0.05",
@@ -148,7 +157,7 @@
   "d_monotone": true,
   "spearman": 1.0,
   "e_sham_zero": true,
-  "f_ES_HO": "pending",
-  "PASS": false
+  "f_ES_HO": true,
+  "PASS": true
  }
 }
