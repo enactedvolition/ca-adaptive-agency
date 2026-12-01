@@ -13,13 +13,14 @@ Numbering note: the 2026-11-28 morning instruction called the harness "step 1" a
   - [x] `docs/PREREG_TEMPLATE.md`
   - [x] GC arm + gc-identity test, bit for bit (5ecff80)
   - [x] Exp 27 regression through the harness == `report27.json` (`mvp/exp27_harness.py` then `mvp/exp27_harness_report.py`; launched 2026-11-29 08:57 PST, 720 jobs, resumable; job-level and report-level match both required; 2026-11-30: 720/720 jobs bit-for-bit exact, report 26/26 rows equal, unequal = [])
-- [ ] **Step 1: S0 signal-use metric**
+- [x] **Step 1: S0 signal-use metric** (all sub-items checked 2026-12-01; single-world scope, see note)
   - [x] phase A pre-registration (NIGHTLY_LOG, 10ed9ea) and known-controller ladder validation: gate PASS (`mvp/s0_ladder.py`, `figures/s0_ladder/`)
   - [x] phase B pre-registration (8d2ddda; K = 128 / warm-up 5 deviation logged before data)
   - [x] random-init null, τ, held-out FPR (8/180 = 0.044; CP upper 0.086), MDE = P(0.05), STEP/P(0.25) detected, monotone, SHAM_STEP ≡ 0 (`mvp/s0_null.py`, `figures/s0_null/`)
   - [x] ES_HO (ES retrained on forks 0–3, `mvp/es_heldout.py`) detected ≥ 80% on forks 4–8: `python s0_null.py run --systems ES_HO` then `summary` (gate item f; 2026-11-30: detected 100/100 additive and pure, S0_pure 0.044; phase B gate PASS)
   - [x] Exp 19 implant in RNN form (known positive inside a real brain) (`mvp/s0_implant.py`, `figures/s0_implant/`; 2026-12-01: first gate FAIL on rep-readout FPR 10/180 = 0.056; pre-registered fix τ_rep at 97.5th pct on fresh draws 40–79: FPR 10/360 = 0.028 (CP hi 0.050), IMP19 detected 348/360; additive eat implant IMP_EAT(3) 180/180, monotone in w, MDE w = 0.1)
-  - [ ] row-8-shuffled evolved-weight null (the selection-relevant null; uses evolved weights, so run only after the items above pass)
+  - [x] row-8-shuffled evolved-weight null (the selection-relevant null; uses evolved weights, so run only after the items above pass) (`mvp/s0_shuf.py`, `figures/s0_shuf/`; 2026-12-01: P17 / P20 / P19S held-out FPR 8 / 12 / 10 of 360 at τ_shuf = 97.5th pct (0.033 / 0.030 / 0.028); P(0.25), STEP, ES_HO detected ≥ 80% additive in all three; MDE P(0.25))
+  - Note (2026-12-01): S0 is calibrated in ONE assay world only (phase-B protocol: haz 0.004, sighted, births off, warm-up 5, K = 128, k = 3, d = 0.5). The four-cell (haz 0/0.004 × sighted/blind) calibration in the Step 1 text was not run; Step 4 must apply S0 with exactly this protocol and τ_shuf of the same population, or first rerun the nulls in another cell.
 - [ ] Step 2: input-ablation value V
 - [ ] Step 3: fresh lineages
 - [ ] Step 4: re-test evolved populations (TOST)
