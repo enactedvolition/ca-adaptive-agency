@@ -18,7 +18,7 @@ Numbering note: the 2026-11-28 morning instruction called the harness "step 1" a
   - [x] phase B pre-registration (8d2ddda; K = 128 / warm-up 5 deviation logged before data)
   - [x] random-init null, τ, held-out FPR (8/180 = 0.044; CP upper 0.086), MDE = P(0.05), STEP/P(0.25) detected, monotone, SHAM_STEP ≡ 0 (`mvp/s0_null.py`, `figures/s0_null/`)
   - [x] ES_HO (ES retrained on forks 0–3, `mvp/es_heldout.py`) detected ≥ 80% on forks 4–8: `python s0_null.py run --systems ES_HO` then `summary` (gate item f; 2026-11-30: detected 100/100 additive and pure, S0_pure 0.044; phase B gate PASS)
-  - [ ] Exp 19 implant in RNN form (known positive inside a real brain)
+  - [x] Exp 19 implant in RNN form (known positive inside a real brain) (`mvp/s0_implant.py`, `figures/s0_implant/`; 2026-12-01: first gate FAIL on rep-readout FPR 10/180 = 0.056; pre-registered fix τ_rep at 97.5th pct on fresh draws 40–79: FPR 10/360 = 0.028 (CP hi 0.050), IMP19 detected 348/360; additive eat implant IMP_EAT(3) 180/180, monotone in w, MDE w = 0.1)
   - [ ] row-8-shuffled evolved-weight null (the selection-relevant null; uses evolved weights, so run only after the items above pass)
 - [ ] Step 2: input-ablation value V
 - [ ] Step 3: fresh lineages

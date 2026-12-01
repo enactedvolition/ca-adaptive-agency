@@ -52,7 +52,7 @@ def job(args):
             W, k, sthr = implant(np.asarray(s0["W"]), off(), "eat", float(n[7:])); s["W"] = jnp.asarray(W)
         run = lambda arm, f=None: C["brain"](s, arm, hkey=hk, fix=f, tg=tg)
         ref = run("ref"); res = dict(name=n, seed=seed, draw=draw, tg=tg, E0=E0, births=int(ref["births"].sum()))
-        if n != "NULL":
+        if n != "NULL" or draw >= 40:   # fix run (2026-12-01 01:38 prereg): identity check on NULL too
             i1 = run("sscale", 1.0); chk["sscale1_eq_ref"] = bool(all(np.array_equal(ref[q], i1[q]) for q in ("E", "alive", "act")))
         if n == "IMP19":
             a = ref["alive"]; pred = np.tanh(np.float32(W_OUT19) * np.tanh(np.float32(G_IN) * (ref["x8"] - sthr)))
@@ -121,12 +121,34 @@ def summary():
     fig.tight_layout(); fig.savefig(os.path.join(fd, "s0_implant.png"), dpi=110)
     print(json.dumps({k: v for k, v in out.items() if k != "systems"}, indent=1)); print(json.dumps(sy, indent=1))
 
+FRESH = list(range(40, 80))
+def summary2():
+    """method fix (pre-registered 2026-12-01 01:38 PST): tau_rep' = 97.5th pct of NULL R0 over draws 0-39; FPR and IMP19 on fresh draws 40-79."""
+    L = lambda n, s, d: pickle.load(open(path(n, s, d), "rb")); R = lambda r: -r["d0.5"]["dRep"][3]; S = N0.SEEDS
+    cal = np.array([R(L("NULL", s, d)) for s in S for d in N0.CAL + N0.HOLD]); tau = float(np.percentile(cal, 97.5))
+    nul = [L("NULL", s, d) for s in S for d in FRESH]; imp = [L("IMP19", s, d) for s in S for d in FRESH]
+    rn = np.array([R(r) for r in nul]); ri = np.array([R(r) for r in imp]); nfp = int((rn > tau).sum())
+    chk = all(r["chk"]["sscale1_eq_ref"] for r in nul + imp); err = float(max(r["chk"]["rule_maxerr"] for r in imp))
+    births = int(sum(r["births"] for r in nul + imp))
+    out = dict(tau_rep2=tau, n_cal=len(cal), FPR_rep2=nfp / len(rn), FPR_rep2_n=[nfp, len(rn)], FPR_rep2_cp95_hi=cp(nfp, len(rn)),
+               null_fresh=dict(mean=float(rn.mean()), sd=float(rn.std(ddof=1))), IMP19_R0_mean=float(ri.mean()), IMP19_det=float(np.mean(ri > tau)),
+               IMP19_det_n=[int((ri > tau).sum()), len(ri)], sscale1_eq_ref_all=chk, rule_maxerr=err, births=births)
+    out["gate"] = dict(checks=bool(chk and err <= 1e-5 and births == 0), b2_FPR=out["FPR_rep2"] <= 0.05, c2_IMP19=out["IMP19_det"] >= 0.8)
+    out["gate"]["PASS"] = all(out["gate"].values())
+    for p in (os.path.join(OUT, "s0_implant_fix_summary.json"), os.path.join(HERE, "..", "figures", "s0_implant", "s0_implant_fix_summary.json")):
+        json.dump(out, open(p, "w"), indent=1)
+    print(json.dumps(out, indent=1))
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--procs", type=int, default=4); ap.add_argument("--systems", default=""); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("--procs", type=int, default=4); ap.add_argument("--systems", default=""); ap.add_argument("--draws", default=""); a = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     if a.cmd == "summary": summary(); sys.exit()
+    if a.cmd == "summary2": summary2(); sys.exit()
     names = a.systems.split(",") if a.systems else SYSTEMS
-    J = [(s, d, [n for n in names if n == "NULL" or d in N0.HOLD]) for s in N0.SEEDS for d in N0.CAL + N0.HOLD]
+    if a.draws:   # fix run: fresh held-out draws, every listed system on every draw
+        lo, hi = map(int, a.draws.split("-")); J = [(s, d, names) for s in N0.SEEDS for d in range(lo, hi + 1)]
+    else:
+        J = [(s, d, [n for n in names if n == "NULL" or d in N0.HOLD]) for s in N0.SEEDS for d in N0.CAL + N0.HOLD]
     J = [j for j in J if j[2]]
     import multiprocessing as mp
     with mp.get_context("spawn").Pool(a.procs) as pool:
