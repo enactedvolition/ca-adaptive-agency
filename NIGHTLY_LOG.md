@@ -600,3 +600,13 @@ Written by the nightly research routine. Newest entries at the bottom.
   - **Decision rule:** V_swap is adopted as the Step 2 metric in a world only if its confirmation passes there. **haz = 0 pass:** the haz-0 fix is resolved, and V_swap with δ_0 from the confirmation is the haz-0 instrument for Steps 3–4. Whether that reopens absence claims about the *old* haz-0 populations, which the 12-02 sentence dropped "for good", is left to Evelyn and is not decided here. **haz = 0 fail:** V_swap is not adopted, the plan sentence stands for both metrics, and the haz-0 metric stays unfixed (Step 3 is blocked per the 12-02 text). **haz = 0.004:** V_med stays the pre-registered metric with δ 0.0082. V_swap's 0.004 confirmation is reported and can only add a second instrument.
   - **Multiplicity:** two gate decisions (one per world) on fresh data. Stage-1 V_swap passes are reported alongside, and V_swap is never called confirmed on stage 1.
   - **Absence claims:** none (calibration on constructed controls).
+
+### Morning summary (2026-12-03, written 02:10 PST)
+- **Step 2 stage 1 done:** 1414/1414 jobs, 0 invalid, 0 births. All subjects are constructed controls, calibrating an L2 metric.
+- **haz 0.004, V_med: PASS.** g_min P(0.05), ES_HO 10/10, sham FPR 0/20 (CP hi 0.17), blind V ≡ 0. **δ_TOST = 0.0082** survival at T = 300.
+- **haz 0, V_med: FAIL (iv).** STEP and P(16) are 0/5, because the median ablation puts a step rule permanently on "eat", and at haz 0 that costs nothing. Recorded: "energy-feedback value is not measurable where the evolved populations live" (with V_med). V_med is uninformative at haz 0. It is not evidence of absence.
+- **Step 2 ticked** under the pre-registered box rule. Caveat: the 12-02 pre-registration also requires the haz-0 metric to be fixed before Step 3.
+- **Caveats:** the neutral shams are not survival-neutral (they are harmful), so the V_med sham FPR is near-vacuous. n = 20 cannot get a CP bound under 5% (pooled 0/40, CP hi 0.088).
+- **Running (detached, resumable):** V_swap confirmation, `mvp/v_ablate.py run --stage 2 --procs 3`, launched 02:07 PST, 1360 jobs, ~1.8 h, log `mvp/runs_v/run_stage2.log`. When it finishes, run `python v_ablate.py summary --stage 2` and apply the 02:00 PST gate. If it dies, relaunch the same command (it resumes from pickles).
+- **Next unchecked step:** Step 3 (fresh lineages). It is **blocked until the V_swap haz-0 confirmation resolves**. Open question for Evelyn: if V_swap confirms at haz 0, does it reopen absence claims about the old haz-0 populations? The 12-02 text says they are dropped "for good".
+- pytest 28/28 passed. Commit b25b411 is pushed.
