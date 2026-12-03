@@ -21,7 +21,11 @@ Numbering note: the 2026-11-28 morning instruction called the harness "step 1" a
   - [x] Exp 19 implant in RNN form (known positive inside a real brain) (`mvp/s0_implant.py`, `figures/s0_implant/`; 2026-12-01: first gate FAIL on rep-readout FPR 10/180 = 0.056; pre-registered fix τ_rep at 97.5th pct on fresh draws 40–79: FPR 10/360 = 0.028 (CP hi 0.050), IMP19 detected 348/360; additive eat implant IMP_EAT(3) 180/180, monotone in w, MDE w = 0.1)
   - [x] row-8-shuffled evolved-weight null (the selection-relevant null; uses evolved weights, so run only after the items above pass) (`mvp/s0_shuf.py`, `figures/s0_shuf/`; 2026-12-01: P17 / P20 / P19S held-out FPR 8 / 12 / 10 of 360 at τ_shuf = 97.5th pct (0.033 / 0.030 / 0.028); P(0.25), STEP, ES_HO detected ≥ 80% additive in all three; MDE P(0.25))
   - Note (2026-12-01): S0 is calibrated in ONE assay world only (phase-B protocol: haz 0.004, sighted, births off, warm-up 5, K = 128, k = 3, d = 0.5). The four-cell (haz 0/0.004 × sighted/blind) calibration in the Step 1 text was not run; Step 4 must apply S0 with exactly this protocol and τ_shuf of the same population, or first rerun the nulls in another cell.
-- [ ] Step 2: input-ablation value V
+- [x] **Step 2: input-ablation value V** (ticked 2026-12-03 under the pre-registered box rule: gate passes at haz 0.004, fails at haz 0)
+  - [x] pre-registration (NIGHTLY_LOG 2026-12-02, 1170409); code + no-change tests (`mvp/v_ablate.py`, `tests/test_v_ablate.py`, 72cb537)
+  - [x] haz 0.004, V_med: PASS. Checks, blind V ≡ 0, sham FPR 0/20 (CP hi 0.168), g_min = P(0.05), ES_HO 10/10, **δ_TOST = 0.0082** survival at T = 300 (`figures/v_ablate/`)
+  - [x] haz 0, V_med: FAIL on (iv), g_min undefined (P16 and STEP 0/5: the median ablation moves the operating point). Recorded: "energy-feedback value is not measurable where the evolved populations live" (with V_med). V_med is uninformative at haz 0.
+  - Note (2026-12-03): the 12-02 pre-registration also says the haz-0 metric is **fixed before Step 3**. Fix in progress: V_swap confirmation on fresh replicates (pre-registered NIGHTLY_LOG 2026-12-03 02:00 PST; `python v_ablate.py run --stage 2`, then `summary --stage 2`). V_swap passed on the stage-1 runs in both worlds, but that does not count until it is confirmed. **Step 3 does not start until this confirmation is resolved.**
 - [ ] Step 3: fresh lineages
 - [ ] Step 4: re-test evolved populations (TOST)
 - [ ] Step 5: selection-detection calibration

@@ -137,6 +137,27 @@ def jobs(stage=1, names=None):
                 for s in (ES_TEST if n == "ES_HO" else SEEDS): J.append((n, h, r, s))
     return J
 
+def gate(W, met, invalid_any):
+    """pre-registered per-world gate (NIGHTLY_LOG 2026-12-02 01:28 PST) on metric met at T = 300, from per-system summaries W.
+    (ii) uses every blind policy present in W (stage 2 has P0 only: CONST0.8/CONST1.0/TIMER are rep 0, stage 1)."""
+    from scipy import stats
+    cp = lambda k, n: float(stats.beta.ppf(0.975, k + 1, n - k)) if k < n else 1.0
+    key = f"{met}_T300"
+    k = sum(sum(W[n][key]["det"]) for n in SHAMS); nn = sum(len(W[n][key]["det"]) for n in SHAMS)
+    lad = [f"P{x}" for x in GAINS[1:]]
+    gmin = None
+    for i, nm in enumerate(lad):
+        if all(W[m][key]["rate"] >= 0.8 for m in lad[i:] + ["STEP"]) and W[nm][key]["pooled"][1] > 0: gmin = nm; break
+    rho = float(stats.spearmanr(GAINS, [W[f"P{x}"][key]["pooled"][0] for x in GAINS])[0])
+    blind = [n for n in BLIND if n in W]
+    r = dict(i_checks=not invalid_any, ii_blind_zero=bool(blind) and all(W[n]["exact_zero"] for n in blind), ii_blind_systems=blind,
+             sham_FP=[k, nn], sham_FPR=k / nn, sham_FPR_cp95_hi=cp(k, nn),
+             iii_sham_FPR=k / nn <= 0.05, g_min=gmin, iv_gmin=gmin is not None, ES_HO_rate=W["ES_HO"][key]["rate"] if "ES_HO" in W else None,
+             v_ES=bool("ES_HO" in W and W["ES_HO"][key]["rate"] >= 0.8), spearman=rho,
+             delta_TOST=(0.5 * W[gmin][key]["pooled"][0]) if gmin else None)
+    r["PASS"] = bool(r["i_checks"] and r["ii_blind_zero"] and r["iii_sham_FPR"] and r["iv_gmin"] and r["v_ES"])
+    return r
+
 def summary(stage=1):
     from scipy import stats
     S = systems(); L = lambda a: pickle.load(open(path(*a), "rb"))
@@ -168,21 +189,8 @@ def summary(stage=1):
             d["S_c1_T300"] = float(np.mean([R[(n, h, r, s)]["S"][300][1] for r in rs for s in seeds]))
             d["S_c2_T300"] = float(np.mean([R[(n, h, r, s)]["S"][300][2] for r in rs for s in seeds]))
             W[n] = d
-        g = {}
-        for met in ("V_med", "V_swap"):
-            key = f"{met}_T300"
-            k = sum(sum(W[n][key]["det"]) for n in SHAMS); nn = sum(len(W[n][key]["det"]) for n in SHAMS)
-            lad = [f"P{x}" for x in GAINS[1:]]
-            gmin = None
-            for i, nm in enumerate(lad):
-                if all(W[m][key]["rate"] >= 0.8 for m in lad[i:] + ["STEP"]) and W[nm][key]["pooled"][1] > 0: gmin = nm; break
-            rho = float(stats.spearmanr(GAINS, [W[f"P{x}"][key]["pooled"][0] for x in GAINS])[0])
-            g[met] = dict(i_checks=not any(f"{h:g}" == j[1] or float(j[1]) == h for j in out["invalid"]),
-                          ii_blind_zero=all(W[n]["exact_zero"] for n in BLIND), sham_FP=[k, nn], sham_FPR=k / nn, sham_FPR_cp95_hi=cp(k, nn),
-                          iii_sham_FPR=k / nn <= 0.05, g_min=gmin, iv_gmin=gmin is not None, ES_HO_rate=W["ES_HO"][key]["rate"] if "ES_HO" in W else None,
-                          v_ES=bool("ES_HO" in W and W["ES_HO"][key]["rate"] >= 0.8), spearman=rho,
-                          delta_TOST=(0.5 * W[gmin][key]["pooled"][0]) if gmin else None)
-            g[met]["PASS"] = bool(g[met]["i_checks"] and g[met]["ii_blind_zero"] and g[met]["iii_sham_FPR"] and g[met]["iv_gmin"] and g[met]["v_ES"])
+        bad = any(f"{h:g}" == j[1] or float(j[1]) == h for j in out["invalid"])
+        g = {met: gate(W, met, bad) for met in ("V_med", "V_swap")}
         out["worlds"][f"{h:g}"] = dict(systems=W, gate=g)
     for met in ("V_med", "V_swap"):
         k = sum(out["worlds"][f"{h:g}"]["gate"][met]["sham_FP"][0] for h in HAZS); nn = sum(out["worlds"][f"{h:g}"]["gate"][met]["sham_FP"][1] for h in HAZS)
