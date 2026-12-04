@@ -1,3 +1,5 @@
+> **Closed 2026-12-04 — see [CLOSING.md](CLOSING.md).** The project is finished. No agency claim and no absence claim about evolved populations was established. Past results and verdicts below are unchanged.
+
 # ca-adaptive-agency
 
 A JAX agent world with free-moving particles. Each particle has a small random recurrent brain (an Elman RNN: 16 sense inputs (15 in v1–v3), 16 hidden units, 8 actions), an energy budget, mutation, and an environment it changes: resources deplete and regrow, agents deposit walls and pheromone, and the weather is noisy.

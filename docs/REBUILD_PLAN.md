@@ -1,3 +1,5 @@
+> **Closed 2026-12-04 — see [CLOSING.md](../CLOSING.md).** The project is finished. No agency claim and no absence claim about evolved populations was established. Past results and verdicts below are unchanged.
+
 # Rebuild plan: ordered, recursive, foundations first
 
 Written 2026-11-28 (Phase 1). Progress is tracked in the Status checklist below. Each step is gated on the one before it. Framework: [`EPISTEMOLOGY.md`](EPISTEMOLOGY.md). Verdicts being repaired: [`AUDIT.md`](AUDIT.md).
