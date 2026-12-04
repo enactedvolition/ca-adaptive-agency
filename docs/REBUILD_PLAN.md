@@ -27,7 +27,7 @@ Numbering note: the 2026-11-28 morning instruction called the harness "step 1" a
   - [x] haz 0, V_med: FAIL on (iv), g_min undefined (P16 and STEP 0/5: the median ablation moves the operating point). Recorded: "energy-feedback value is not measurable where the evolved populations live" (with V_med). V_med is uninformative at haz 0.
   - Note (2026-12-03): the 12-02 pre-registration also says the haz-0 metric is **fixed before Step 3**. Fix in progress: V_swap confirmation on fresh replicates (pre-registered NIGHTLY_LOG 2026-12-03 02:00 PST; `python v_ablate.py run --stage 2`, then `summary --stage 2`). V_swap passed on the stage-1 runs in both worlds, but that does not count until it is confirmed. **Step 3 does not start until this confirmation is resolved.**
   - [x] haz-0 metric fix (2026-12-04): **V_swap confirmation on fresh replicates PASS** in both worlds (`v_summary_stage2.json`). haz 0: g_min P(0.1), ES_HO 10/10, sham FPR 1/20 (at the bound), **δ_0 = 0.0098** → V_swap is the haz-0 instrument for Steps 3–4. haz 0.004: V_med stays primary (δ 0.0082); V_swap is a second instrument (δ 0.0081). V_med re-failed (iv) at haz 0 on the fresh reps. Reopening absence claims about the old haz-0 populations is Evelyn's call, not decided.
-- [ ] Step 3: fresh lineages (pre-registered NIGHTLY_LOG 2026-12-04 01:55 PST; seeds 100–117)
+- [ ] Step 3: fresh lineages (pre-registered NIGHTLY_LOG 2026-12-04 01:45 PST; seeds 100–117)
 - [ ] Step 4: re-test evolved populations (TOST)
 - [ ] Step 5: selection-detection calibration
 - [ ] Step 6: kick assay retire/rebuild

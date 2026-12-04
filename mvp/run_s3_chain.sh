@@ -1,5 +1,5 @@
 #!/bin/bash
-# REBUILD_PLAN Step 3 (pre-registered NIGHTLY_LOG 2026-12-04 01:55 PST): Exp 17 + Exp 19 recipes on fresh seeds 100-117,
+# REBUILD_PLAN Step 3 (pre-registered NIGHTLY_LOG 2026-12-04 01:45 PST): Exp 17 + Exp 19 recipes on fresh seeds 100-117,
 # plus the recipe-reproduction identity checks (Exp 17 sw_pays s0-2, Exp 19 TRUE s0-2). Resumable: rerun to continue.
 cd "$(dirname "$0")"; PY=../.venv/bin/python; R=$PWD/runs_s3; mkdir -p $R/e17 $R/e19 $R/chk17 $R/chk19
 B="100,101,102 103,104,105 106,107,108 109,110,111 112,113,114 115,116,117"

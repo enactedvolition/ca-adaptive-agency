@@ -1,5 +1,5 @@
 """REBUILD_PLAN Step 3: fresh-lineage replication of the Exp 17 / Exp 19 recipes on seeds 100-117 (pre-registered
-NIGHTLY_LOG 2026-12-04 01:55 PST). Reads runs_s3/{e17,e19,chk17,chk19}; writes figures/s3_fresh/{report.json, tables.md, s3_fresh.png}.
+NIGHTLY_LOG 2026-12-04 01:45 PST). Reads runs_s3/{e17,e19,chk17,chk19}; writes figures/s3_fresh/{report.json, tables.md, s3_fresh.png}.
 Descriptive replication only (rung R1): no agency level tested, no absence claim."""
 import os, glob, json, pickle
 import numpy as np
