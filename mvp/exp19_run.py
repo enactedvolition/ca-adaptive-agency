@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get("EXP19_O
 os.environ["XLA_FLAGS"] = "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
 STEPS = int(os.environ.get("EXP19_STEPS", "1500")); CK = 500; DT = 10
 SEEDS = [int(x) for x in os.environ.get("EXP19_SEEDS", "0,1,2").split(",")]; TAG = "s" + "".join(map(str, SEEDS))
-FORK = os.path.join(HERE, "runs17"); G_IN, W_OUT, THR = 10.0, 3.0, 0.8; MARK = 0.5 * G_IN * W_OUT
+FORK = os.environ.get("EXP19_FORK", os.path.join(HERE, "runs17")); G_IN, W_OUT, THR = 10.0, 3.0, 0.8; MARK = 0.5 * G_IN * W_OUT
 BASE = dict(c_basal=0.004, mut_sigma=0.05, env_var=0.35, sw_period=300.0, rep_free=1.0, rep_fixed=1.0)
 
 def world():

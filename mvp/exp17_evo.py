@@ -5,7 +5,7 @@ Outputs go to runs17/ (file names keep exp16_run's "run16_/ck16_/fork16_" prefix
   EXP16_SEEDS=0,1,2 python exp17_evo.py sw_pays        (one variant per process; rerun the same command to resume from checkpoint)"""
 import os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
-os.environ["EXP16_OUT"] = os.path.join(HERE, "runs17")
+os.environ["EXP16_OUT"] = os.environ.get("EXP17_OUT", os.path.join(HERE, "runs17"))   # EXP17_OUT: Step 3 fresh-lineage dir (path only)
 sys.path.insert(0, HERE)
 import sim13
 sys.modules["sim12"] = sim13          # exp16_run.run does `import sim12` inside; route it to sim13
